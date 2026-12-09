@@ -1,0 +1,321 @@
+:root {
+  --bleu: #0077b6;
+  --orange: #f28f1c;
+  --vert: #169b3c;
+  --texte: #222;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Rubik', Arial, sans-serif;
+  color: var(--texte);
+  background: #fafafa;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* HEADER */
+.header {
+  background: #fff;
+  height: 105px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.logo { display: flex; align-items: center; padding: 0 30px 0 80px; }
+.logo img { height: 66px; }
+
+.nav { display: flex; align-items: center; margin-right: auto; }
+
+.nav a {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  height: 75px;
+}
+
+.nav a.active { background: var(--bleu); color: #fff; }
+
+.nav a.has-sub::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin: 0 0 3px 10px;
+  border-right: 1.5px solid #222;
+  border-bottom: 1.5px solid #222;
+  transform: rotate(45deg);
+}
+
+.header-right { display: flex; }
+
+.menu-box {
+  background: #f6f3f1;
+  width: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.menu-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1e90ff;
+  color: #fff;
+  font-style: normal;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-box {
+  background: var(--bleu);
+  width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  margin: 10px 10px 0;
+  height: 600px;
+  background: #e9eef5;
+}
+
+.fleche {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 70px;
+  color: #f5b800;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  user-select: none;
+}
+.fleche.gauche { left: 6px; }
+.fleche.droite { right: 20px; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity .6s;
+}
+
+.slide.actif { opacity: 1; }
+
+/* NOS FORMATIONS / ADMISSION */
+.acces {
+  position: relative;
+  display: flex;
+  width: 1280px;
+  max-width: 100%;
+  margin: -12px auto 0;
+}
+
+.acces-bloc {
+  flex: 1;
+  height: 280px;
+  padding: 100px 40px 40px 45px;
+  position: relative;
+  display: flex;
+  gap: 90px;
+  color: #fff;
+}
+
+.acces-bloc.orange { background: var(--orange); color: #222; }
+.acces-bloc.bleu { background: var(--bleu); }
+
+.acces-bloc h2 { font-size: 26px; font-weight: 800; text-transform: uppercase; margin-top: 5px; }
+.acces-bloc .fl { position: absolute; right: 45px; bottom: 45px; font-size: 24px; }
+
+.liens-rapides {
+  display: flex;
+  justify-content: space-around;
+  width: 1000px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 55px 0 65px;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+/* BANDES GRISES */
+.bande-grise {
+  background: #ececec;
+  padding: 25px 0 25px 350px;
+}
+
+.bande-grise h2 {
+  font-size: 40px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #222;
+}
+
+/* ACTUALITES */
+.actus {
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 0 50px 80px;
+}
+
+.actu-carte { width: 430px; background: #f5f5f5; }
+.actu-carte img { width: 100%; height: 238px; object-fit: cover; }
+.actu-carte h3 { padding: 40px 30px; font-size: 16px; line-height: 2; font-weight: 700; }
+
+.communiques { width: 330px; margin-left: 25px; padding-top: 20px; }
+
+.communiques h2 {
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.communiques .ico { text-decoration: none; font-size: 28px; }
+
+.comm {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  margin-bottom: 15px;
+}
+
+.comm a { display: block; color: #2c9a3a; padding: 22px 30px; line-height: 1.7; font-size: 16px; }
+.comm p { border-top: 1px solid #ddd; padding: 15px 30px; font-size: 16px; }
+
+/* CHIFFRES */
+.tuiles { display: flex; padding: 0 30px; background: #fff; }
+.tuile { flex: 1; }
+
+.tuile-haut { height: 177px; padding: 90px 0 0 60px; }
+.tuile-haut strong { display: block; font-size: 70px; font-weight: 800; line-height: .9; color: #111; }
+.tuile-haut span { display: block; margin-top: 14px; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #111; }
+
+.tuile-haut.vert { background: var(--vert); }
+.tuile-haut.jaune { background: #ffc233; }
+.tuile-haut.lavande { background: #cdd3fb; }
+
+.tuile-photo { height: 480px; background-size: cover; background-position: top center; background-repeat: no-repeat; }
+.tuile-photo.indigo { background-color: #363397; }
+.tuile-photo.jaune-fonce { background-color: #ffc300; }
+.tuile-photo.lavande { background-color: #cdd3fb; }
+
+.petits-chiffres {
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+  padding: 35px 0 15px;
+}
+
+.petits-chiffres strong { display: block; font-size: 48px; font-weight: 800; }
+.petits-chiffres span { font-size: 14px; font-weight: 700; text-transform: uppercase; }
+
+.plus-chiffres { background: #fff; text-align: center; padding: 10px 0 25px; }
+.plus-chiffres a { color: #f0a500; text-decoration: underline; font-size: 18px; }
+
+/* VIE ESTUDIANTINE */
+.vie { display: flex; height: 620px; background: #fff; }
+
+.vie-vert { flex: 0 0 35%; background: var(--vert); color: #fff; padding: 85px 0 0 320px; position: relative; }
+.vie-vert h2 { font-size: 48px; font-weight: 700; line-height: 1.1; margin-left: -320px; padding-left: 320px; }
+.vie-vert a { position: absolute; left: 320px; bottom: 150px; font-weight: 700; text-decoration: underline; }
+
+.vie-milieu { flex: 0 0 40%; display: flex; flex-direction: column; }
+.vie-lavande { flex: 0 0 300px; background: #cdd3fb; padding: 140px 0 0 155px; }
+.vie-lavande a { font-weight: 500; font-size: 18px; }
+.vie-jaune { flex: 1; background: #ffc233; padding: 95px 90px 0 155px; }
+.vie-jaune h3 { font-size: 34px; font-weight: 700; line-height: 1.3; }
+
+.vie-photo { flex: 1; background-size: cover; background-position: center; }
+
+/* FOOTER */
+.footer-haut {
+  background: #f7f7f7;
+  display: flex;
+  padding: 70px 0 15px 305px;
+  gap: 95px;
+}
+
+.footer-haut h4 { color: var(--bleu); text-transform: uppercase; font-size: 15px; font-weight: 700; margin-bottom: 30px; }
+.footer-haut li { margin-bottom: 14px; font-weight: 500; }
+.footer-haut .adresse { font-size: 18px; font-weight: 500; line-height: 1.7; max-width: 340px; }
+.footer-haut .tel { font-weight: 700; margin-top: 20px; }
+
+.footer-milieu {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 10px 0 10px 540px;
+  gap: 150px;
+}
+
+.reseaux { display: flex; gap: 20px; }
+
+.reseaux a {
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  background: var(--bleu);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.devise { font-family: Georgia, serif; font-style: italic; font-size: 20px; color: var(--bleu); }
+
+.footer-bas { background: var(--bleu); color: #fff; padding: 38px 0 38px 305px; font-size: 16px; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .header { height: auto; flex-wrap: wrap; }
+  .logo { padding: 15px 20px; }
+  .nav { flex-wrap: wrap; order: 3; width: 100%; padding: 0 10px 10px; }
+  .nav a { height: 40px; }
+  .hero { height: 380px; }
+  .acces { flex-direction: column; }
+  .acces-bloc { height: 200px; padding-top: 60px; gap: 40px; }
+  .bande-grise { padding-left: 30px; }
+  .bande-grise h2 { font-size: 30px; }
+  .actus { flex-direction: column; align-items: center; padding: 0 15px 40px; }
+  .actu-carte, .communiques { width: 100%; max-width: 480px; margin-left: 0; }
+  .tuiles { flex-direction: column; padding: 0; }
+  .petits-chiffres { flex-wrap: wrap; gap: 30px; padding: 30px; text-align: center; }
+  .vie { flex-direction: column; height: auto; }
+  .vie-vert { padding: 50px 30px 90px; flex: none; }
+  .vie-vert h2 { margin-left: 0; padding-left: 0; }
+  .vie-vert a { left: 30px; bottom: 30px; }
+  .vie-milieu { flex: none; }
+  .vie-lavande { flex: none; padding: 60px 30px; }
+  .vie-jaune { padding: 50px 30px; }
+  .vie-photo { min-height: 350px; }
+  .footer-haut { flex-wrap: wrap; padding: 40px 30px; gap: 40px; }
+  .footer-milieu { flex-wrap: wrap; padding: 15px 30px; gap: 20px; }
+  .footer-bas { padding: 25px 30px; }
+}
